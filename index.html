@@ -41,16 +41,16 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 async function load(){
-  let {data, error} = await supabaseClient.from('posts').select('*').order('created_at',{ascending:false});
+  let {data, error} = await supabaseClient.from('post').select('*').order('created_at',{ascending:false});
   if(error){ document.getElementById('feed').innerHTML = 'Error: '+error.message; return; }
-  if(!data || data.length===0){ document.getElementById('feed').innerHTML = 'No vibes yet. Be first!'; return; }
+  if(!data || data.length===0){ document.getElementById('feed').innerHTML = 'No vibes et. Be first!'; return; }
   document.getElementById('feed').innerHTML = data.map(p=>`<div class="post"><b>${p.username || 'Anon'}</b><br>${p.content}</div>`).join('');
 }
 async function post(){
   let username = document.getElementById('name').value || 'Anon';
   let content = document.getElementById('text').value;
   if(!content) return alert('Write something');
-  let {error} = await supabaseClient.from('posts').insert([{username, content}]);
+  let {error} = await supabaseClient.from('post').insert([{username, content}]);
   if(error) return alert('Error: '+error.message);
   document.getElementById('text').value = '';
   load();
